@@ -18,3 +18,14 @@
     .members a:hover { background: #e8eee1; }
     a:focus-visible { outline: 3px solid #79500e; outline-offset: 3px; }
     .back-link { display: inline-block; margin-bottom: 1.75rem; color: #23332d; }
+    .members h3 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+    .portrait {
+      flex: 0 0 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #efe8d8 url("images/portraits.webp") var(--portrait-x) var(--portrait-y) / 300% 300% no-repeat;
+    }
