@@ -5,23 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Découvrez ClanDestine, le comics Marvel d’Alan Davis consacré à la famille Destine.">
   <title>ClanDestine — Le comics d’Alan Davis</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f5f2e9; color: #23332d; font: 1.05rem/1.65 system-ui, sans-serif; }
-    .wrap { width: min(64rem, 100% - 3rem); margin-inline: auto; }
-    header { background: #18382e; color: #fffaf0; padding-block: clamp(3rem, 10vw, 8rem); border-bottom: 5px solid #d5ab64; }
-    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; }
-    h1 { margin: 0; font-size: clamp(2.6rem, 10vw, 7rem); overflow-wrap: anywhere; }
-    h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 1rem; }
-    h3 { margin: 0 0 .5rem; }
-    p { margin: 0; }
-    header p { max-width: 37rem; margin-top: 1rem; color: #f0dda9; font-size: clamp(1.15rem, 3vw, 1.5rem); }
-    main { padding-block: 3rem 4rem; }
-    section + section { margin-top: 2.5rem; }
-    section > p { max-width: 65ch; }
-    .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
-    .members li { background: #fffdf6; border: 1px solid #d4d8c8; border-radius: .65rem; padding: 1.25rem; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -37,32 +21,62 @@
       <p>Les enfants d’Adam Destine et de la djinn Elalyth possèdent chacun un pouvoir différent. Leur famille a longtemps vécu dans la discrétion. Les jeunes jumeaux Rory et Pandora, eux, rêvent de devenir des super-héros. Leurs escapades mettent à l’épreuve le secret que leurs aînés cherchent à préserver.</p>
     </section>
 
-    <section>
+    <section id="personnages">
       <h2>Rencontrer les Destine</h2>
       <ul class="members">
         <li>
-          <h3>Rory</h3>
-          <p>Le jeune Crimson Crusader agit sur la gravité. Il se lance dans l’aventure avec sa sœur jumelle Pandora.</p>
+          <a href="personnages/rory.html">
+            <h3>Rory</h3>
+            <p>Le jeune Crimson Crusader agit sur la gravité. Il se lance dans l’aventure avec sa sœur jumelle Pandora.</p>
+          </a>
         </li>
         <li>
-          <h3>Pandora</h3>
-          <p>Sous le nom d’Imp, Pandora façonne la lumière et fait équipe avec son frère Rory.</p>
-        </li>
-        <li><h3>Walter</h3><p>Quand Walter se transforme, il prend l’apparence d’un géant bleu doté d’une force surhumaine.</p></li>
-        <li><h3>Jasmine</h3><p>La télépathie de Jasmine lui permet d’agir sur l’esprit des autres.</p></li>
-        <li><h3>Dominic</h3><p>Ses sens surdéveloppés lui permettent de percevoir des détails qui échappent au reste de la famille.</p></li>
-        <li><h3>Samantha</h3><p>Samantha peut produire une armure protoplasmique qui la protège au combat.</p></li>
-        <li>
-          <h3>Adam Destine</h3>
-          <p>Père immortel de la famille Destine, Adam a traversé les siècles depuis sa rencontre avec Elalyth.</p>
+          <a href="personnages/pandora.html">
+            <h3>Pandora</h3>
+            <p>Sous le nom d’Imp, Pandora façonne la lumière et fait équipe avec son frère Rory.</p>
+          </a>
         </li>
         <li>
-          <h3>Elalyth</h3>
-          <p>Cette djinn, originaire de Yden, fonde avec Adam la famille dont les enfants héritent de pouvoirs singuliers.</p>
+          <a href="personnages/walter.html">
+            <h3>Walter</h3>
+            <p>Quand Walter se transforme, il prend l’apparence d’un géant bleu doté d’une force surhumaine.</p>
+          </a>
         </li>
         <li>
-          <h3>Vincent</h3>
-          <p>Fils d’Adam et d’Elalyth, Vincent possède le pouvoir de voyager dans le temps.</p>
+          <a href="personnages/jasmine.html">
+            <h3>Jasmine</h3>
+            <p>La télépathie de Jasmine lui permet d’agir sur l’esprit des autres.</p>
+          </a>
+        </li>
+        <li>
+          <a href="personnages/dominic.html">
+            <h3>Dominic</h3>
+            <p>Ses sens surdéveloppés lui permettent de percevoir des détails qui échappent au reste de la famille.</p>
+          </a>
+        </li>
+        <li>
+          <a href="personnages/samantha.html">
+            <h3>Samantha</h3>
+            <p>Samantha peut produire une armure protoplasmique qui la protège au combat.</p>
+          </a>
+        </li>
+        <li>
+          <a href="personnages/adam-destine.html">
+            <h3>Adam Destine</h3>
+            <p>Père immortel de la famille Destine, Adam a traversé les siècles depuis sa rencontre avec Elalyth.</p>
+          </a>
+        </li>
+        <li>
+          <a href="personnages/elalyth.html">
+            <h3>Elalyth</h3>
+            <p>Cette djinn, originaire de Yden, fonde avec Adam la famille dont les enfants héritent de pouvoirs singuliers.</p>
+          </a>
+        </li>
+        <li>
+          <a href="personnages/vincent.html">
+            <h3>Vincent</h3>
+            <p>Fils d’Adam et d’Elalyth, Vincent possède le pouvoir de voyager dans le temps.</p>
+          </a>
         </li>
       </ul>
     </section>
