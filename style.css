@@ -29,3 +29,21 @@
       border-radius: 50%;
       background: #efe8d8 url("images/portraits.webp") var(--portrait-x) var(--portrait-y) / 300% 300% no-repeat;
     }
+
+.family-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 2rem;
+  border: 1px solid #d4d8c8;
+  border-radius: .65rem;
+}
+
+.supporting-members li {
+  padding: 1.25rem;
+}
+
+.supporting-members h3 {
+  margin: 0;
+  text-decoration: none;
+}
