@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Powers of ClanDestine compared relatively to X-Men</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #power-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .power-button {
+            padding: 10px 16px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .power-button:hover {
+            background: #eeeeee;
+        }
+
+        #comparison {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #cccccc;
+            border-radius: 12px;
+        }
+
+        .xmen-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .xmen {
+            padding: 8px 12px;
+            background: #eeeeee;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ClanDestine characters and powers</h1>
+
+    <p>
+        Select a power to compare a member of the ClanDestine to X-Men.
+    </p>
+
+
+    <!-- Les boutons seront créés ici par JavaScript -->
+    <div id="power-buttons"></div>
+
+
+    <!-- La comparaison apparaîtra ici -->
+    <div id="comparison">
+
+        <p>Sélectionnez un pouvoir.</p>
+
+    </div>
+
+
+    <script>
+        // j ai enleve la localisation absolue (=en dur) du serveur et il faudra garder:
+        // fetch("/powers") 
+
+        // attention localhost est une adresse en dur, et ne fonctionnera pas en prod
+        // pour info fectch est une requete asynchrone vers le serveur
+        fetch("http://localhost:3000/powers")
+
+
+            .then(response => response.json())
+// ajouter un sablier ici
+            .then(powers => {
+
+                const buttonsContainer =
+                    document.getElementById("power-buttons");
+
+                const comparison =
+                    document.getElementById("comparison");
+
+
+                // On parcourt les 7 pouvoirs
+                powers.forEach(power => {
+
+
+                    // Création d'un bouton
+                    const button =
+                        document.createElement("button");
+
+
+                    // Le texte du bouton correspond au pouvoir
+                    button.textContent = power.power;
+
+
+                    // Ajout de la classe CSS
+                    button.classList.add("power-button");
+
+
+                    // Quand on clique sur le bouton
+                    button.addEventListener("click", () => {
+
+
+                        // On vide l'ancienne comparaison
+                        comparison.innerHTML = "";
+
+
+                        // Pouvoir
+                        const title =
+                            document.createElement("h2");
+
+                        title.textContent = power.power;
+
+
+                        // ClanDestine
+                        const clandestineTitle =
+                            document.createElement("h3");
+
+                        clandestineTitle.textContent =
+                            "ClanDestine";
+
+
+                        const clandestineName =
+                            document.createElement("p");
+
+                        clandestineName.textContent =
+                            power.name;
+
+
+                        // X-Men
+                        const xmenTitle =
+                            document.createElement("h3");
+
+                        xmenTitle.textContent =
+                            "X-Men comparables";
+
+
+                        const xmenList =
+                            document.createElement("div");
+
+                        xmenList.classList.add("xmen-list");
+
+
+                        // Création des X-Men correspondants
+                        power.xmenComparison.forEach(xmen => {
+
+                            const xmenElement =
+                                document.createElement("span");
+
+                            xmenElement.textContent = xmen;
+
+                            xmenElement.classList.add("xmen");
+
+                            xmenList.appendChild(xmenElement);
+
+                        });
+
+
+                        // Affichage dans la page
+                        comparison.appendChild(title);
+
+                        comparison.appendChild(clandestineTitle);
+
+                        comparison.appendChild(clandestineName);
+
+                        comparison.appendChild(xmenTitle);
+
+                        comparison.appendChild(xmenList);
+
+                    });
+
+
+                    // Ajout du bouton dans la page
+                    buttonsContainer.appendChild(button);
+
+                });
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Erreur lors du chargement des pouvoirs :",
+                    error
+                );
+
+            });
+
+    </script>
+
+</body>
+
+</html>

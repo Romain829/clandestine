@@ -1,0 +1,23 @@
+body
+{
+/*font-family: verdana;*/
+font-size: 10px;
+color: #006666;
+background-color: #e1eae7;
+background-image: url(../img/xmen-davis10.jpg); 
+background-repeat: no-repeat;
+background-position: top center;
+background-attachment: fixed; 
+}
+
+
+h1 {
+			background:#006666;
+			color:#fff;
+			padding: 10px 14px;
+			margin: 0 0 18px;
+			font: 14px Verdana, Arial, sans-serif;
+			text-align: center;
+		}
+
+table {opacity: 0.8;}

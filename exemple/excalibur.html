@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="A reading guide and publication chronology for Marvel Comics’ Excalibur, focusing on the landmark runs by Chris Claremont and Alan Davis.">
+  <title>Excalibur — Claremont & Davis Reading Guide</title>
+
+  <style>
+    :root {
+      --ink: #eaf7f4;
+      --muted: #b8d2cc;
+      --teal: #6fd2c5;
+      --teal-dark: #163d3b;
+      --gold: #e4bd78;
+      --rose: #d996b8;
+      --panel: rgba(9, 29, 30, .88);
+      --panel-soft: rgba(17, 48, 48, .78);
+      --line: rgba(139, 211, 199, .22);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .34);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      background:
+        linear-gradient(180deg, rgba(3, 18, 19, .18) 0, rgba(3, 18, 19, .78) 420px, #061516 760px),
+        url("img/excalibur-poster1992.jpg") top center / min(100%, 100%) auto no-repeat,
+        #061516;
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    .site-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 510px;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 0 44px;
+    }
+
+    .hero-card {
+      width: min(760px, 100%);
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(5, 24, 25, .94), rgba(15, 50, 49, .76));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.12;
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .alias-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border: 1px solid rgba(111, 210, 197, .25);
+      border-radius: 999px;
+      color: #dff7f2;
+      background: rgba(111, 210, 197, .08);
+      font-size: .85rem;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+      padding: 0 0 70px;
+    }
+
+    .panel {
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(9px);
+    }
+
+    .panel h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      font-weight: 500;
+    }
+
+    .lead {
+      color: #d8ece8;
+      font-size: 1.08rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .fact {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 99px;
+      top: 7px;
+      bottom: 7px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 42px;
+      position: relative;
+      padding: 0 0 23px;
+    }
+
+    .event:last-child {
+      padding-bottom: 0;
+    }
+
+    .event::after {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: .58em;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #061516;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(111, 210, 197, .18);
+    }
+
+    .year {
+      color: var(--gold);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .event p {
+      margin: 0;
+    }
+
+    .uncertain {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 20px 22px;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 14px 14px 0;
+      color: #f0e5eb;
+      background: rgba(217, 150, 184, .08);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .theme-card {
+      padding: 20px;
+      border: 1px solid rgba(228, 189, 120, .2);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(228, 189, 120, .08), rgba(255, 255, 255, .025));
+    }
+
+    .theme-card h3 {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .theme-card p {
+      margin: 0;
+    }
+
+    .image-crop {
+      width: 250px;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .image-crop img {
+      width: 1295px;
+      height: 816px;
+      transform: translate(-300px, -340px);
+    }
+
+
+    footer {
+      padding: 0 0 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(111, 210, 197, .06);
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        min-height: 430px;
+        padding-top: 52px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 75px;
+      }
+
+      .event {
+        grid-template-columns: 58px 1fr;
+        gap: 36px;
+      }
+
+      .event::after {
+        left: 70px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .site-shell {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero-card,
+      .panel {
+        border-radius: 18px;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .event {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding-left: 22px;
+      }
+
+      .event::after {
+        left: -5px;
+      }
+
+      .year {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="site-shell">
+      <div class="hero-card">
+        <p class="eyebrow">Marvel Comics • Reading Guide</p>
+        <h1>Excalibur</h1>
+        <p class="subtitle">
+          Chris Claremont and Alan Davis turned a group of displaced X-Men and British
+          heroes into one of Marvel's atypical team books: a powerful team in the shadow of X-Men, which could travel in
+          the multiverse of parallel worlds, full of absurd comedy, and long-running character drama.
+        </p>
+        <div class="alias-row" aria-label="Key creators and era">
+          <span class="tag">Chris Claremont</span>
+          <span class="tag">Alan Davis</span>
+          <span class="tag">1987–1993</span>
+          <span class="tag">Captain Britain</span>
+          <span class="tag">Mutant Multiverse</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="panel">
+      <p class="eyebrow">The series</p>
+      <h2>Where the X-Men meet Captain Britain</h2>
+      <p class="lead">
+        <em>Excalibur</em> begins in the aftermath of a difficult period for the X-Men.
+        Nightcrawler, Kitty Pryde and Rachel Summers believe their teammates have died,
+        while Captain Britain and Meggan are already bound to the strange mythology of
+        Britain's alternate realities. Their meeting creates a team that belongs to the
+        X-Men universe without ever feeling like a conventional X-Men book.
+      </p>
+      <p>
+        The original concept is built around five central characters — Captain Britain,
+        Meggan, Nightcrawler, Shadowcat and Phoenix — with Lockheed and, soon, Widget
+        becoming essential parts of the cast. From a lighthouse on the English coast,
+        Excalibur moves between superhero adventure, romance, slapstick, fantasy and
+        dimensional science fiction.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><strong>First team story</strong><em>Excalibur Special Edition: The Sword Is Drawn</em> (1987)
+        </div>
+        <div class="fact"><strong>Monthly series</strong><em>Excalibur</em> #1–125 (1988–1998)</div>
+        <div class="fact"><strong>Original line-up</strong>Captain Britain, Meggan, Nightcrawler, Shadowcat, Phoenix
+        </div>
+        <div class="fact"><strong>Core Davis era</strong>#1–24 as principal artist; #42–67 as writer/artist</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Chronology</p>
+      <h2>The Claremont & Davis era</h2>
+      <p class="note">
+        This timeline follows the publication history rather than Marvel's internal
+        fictional chronology. It highlights the major stages needed to read the classic
+        version of <em>Excalibur</em> without treating Claremont and Davis as a continuous
+        creative team across every issue.
+      </p>
+
+      <div class="timeline">
+        <div class="event">
+          <div class="year">1987</div>
+          <p><strong>The Sword Is Drawn.</strong> Chris Claremont and Alan Davis assemble
+            Captain Britain, Meggan, Kitty Pryde, Nightcrawler and Rachel Summers. The
+            Special Edition establishes the team's British setting, the Technet, the
+            Warwolves and the mixture of melancholy and eccentric comedy that defines the book.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#1–5</div>
+          <p><strong>A new home.</strong> The monthly series begins in 1988. The team
+            settles into the lighthouse and its new identity while the Warwolves, Gatecrasher's
+            Technet and other elements of Captain Britain's mythology keep the book connected
+            to Davis' earlier British Marvel work.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#6–7</div>
+          <p><strong>Inferno — at a distance.</strong> Excalibur brushes against Marvel's
+            mutant crossover, but remains deliberately peripheral to the main X-Men conflict.
+            The issues reinforce the series' independence and its taste for bizarre,
+            supernatural London.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#8–11</div>
+          <p><strong>Expansion and detours.</strong> Guest artists appear as the schedule
+            becomes demanding, while Widget grows in importance and the book prepares for its
+            first enormous journey through alternate realities.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#12–24</div>
+          <p><strong>The Cross-Time Caper.</strong> Excalibur is thrown from one parallel
+            Earth to another. The arc was announced as a nine-part story but ultimately runs
+            through #24. Alternate Captain Britains, distorted Marvel archetypes and
+            increasingly surreal worlds make this the defining multiversal saga of the early run.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">1989</div>
+          <p><strong>Mojo Mayhem.</strong> The special adds another exaggerated media-world
+            adventure to the period. It belongs naturally beside the early Claremont era,
+            even though Alan Davis is not the interior artist.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#24</div>
+          <p><strong>Davis departs as regular artist.</strong> The conclusion of the
+            Cross-Time Caper marks the end of Alan Davis' first sustained stint on the
+            monthly title.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#25–34</div>
+          <p><strong>Claremont continues.</strong> Chris Claremont remains with the series
+            through #34, working with other artists and leaving a number of characters,
+            mysteries and emotional threads still open.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#35–41</div>
+          <p><strong>The bridge.</strong> A transitional sequence separates Claremont's
+            departure from Alan Davis' return. For a Davis-focused reading, these issues
+            provide context but are not the centre of the classic run.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#42</div>
+          <p><strong>Alan Davis returns — now as writer and penciller.</strong> With Mark
+            Farmer on inks, Davis begins a long-form reconstruction of the series and starts
+            resolving plotlines inherited from the Claremont years.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#43–50</div>
+          <p><strong>Loose ends become a new epic.</strong> The Technet, Widget, Saturnyne,
+            Rachel's history and the Captain Britain mythology are pulled together. Davis
+            treats apparently comic or incidental ideas as pieces of a much larger design.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#50</div>
+          <p><strong>A major turning point.</strong> The oversized milestone acts as a
+            structural climax for several long-running mysteries and makes clear how
+            deliberately Davis has been reconnecting the book to its earliest mythology.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#51–58</div>
+          <p><strong>After the revelations.</strong> The series shifts between intimate
+            character material, Braddock family history, fantasy and comic adventure while
+            continuing to develop the consequences of the first half of Davis' run.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#59–61</div>
+          <p><strong>Captain Britain re-examined.</strong> Brian Braddock's identity,
+            power and relationship with Meggan move back to the foreground, linking
+            <em>Excalibur</em> even more closely to the mythology Davis helped build before
+            the team existed.
+          </p>
+        </div>
+
+        <div class="event">
+          <div class="year">#62–65</div>
+          <p><strong>Toward resolution.</strong> Birth, death, transformation and identity
+            dominate the closing movement. What began as a collection of eccentric
+            subplots becomes a coordinated finale.</p>
+        </div>
+
+        <div class="event">
+          <div class="year">#66–67</div>
+          <p><strong>Back to the future.</strong> Davis closes his run by returning to
+            alternate-future ideas central to Rachel Summers and the wider X-Men mythos.
+            #67 is his final issue of this continuous writer/artist run.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <p class="eyebrow">Chris Claremont</p>
+        <h2>The impossible X-book</h2>
+        <p>
+          Claremont gives <em>Excalibur</em> a different rhythm from <em>Uncanny X-Men</em>.
+          The characters are allowed to be lonely, ridiculous, romantic and confused.
+          The stakes can be cosmic, but the tone repeatedly returns to friendship,
+          domestic chaos and the sense that this team has formed because its members
+          need somewhere to belong.
+        </p>
+        <p>
+          His most characteristic contribution is the freedom of the premise: there is no
+          reason an Excalibur story cannot become a fairy tale, a satire, a dimensional
+          chase or a piece of intimate character drama from one issue to the next.
+        </p>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">Alan Davis</p>
+        <h2>From visual architect to author</h2>
+        <p>
+          Davis is more than the defining artist of the early series. His designs,
+          body language and densely staged comedy give the team its visual personality.
+          When he returns with #42, he takes control of the script as well and turns
+          years of unresolved material into an unusually cohesive second act.
+        </p>
+        <p>
+          With Mark Farmer, Davis produces the version of <em>Excalibur</em> most strongly
+          associated with his mature Marvel style: elegant figures, elastic expressions,
+          spectacular transformations and pages that can move from farce to cosmic scale
+          without losing clarity.
+        </p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <p class="eyebrow">Essential reading</p>
+      <h2>A practical route through the classic run</h2>
+      <div class="grid-2">
+        <div>
+          <p class="lead">
+            If the goal is specifically to follow Claremont and Davis rather than every
+            issue of the 1988 series, the reading order can be kept focused.
+          </p>
+          <p>
+            Start with <em>The Sword Is Drawn</em>, continue into the opening monthly
+            issues, and treat #12–24 as the major early saga. Claremont's #25–34 then
+            carries the original phase to its end. After the #35–41 transition optional for reading, Davis'
+            #42–67 forms a second, remarkably self-contained long run.
+          </p>
+        </div>
+
+        <div class="theme-card">
+          <h3>Core reading order</h3>
+          <p>
+            <strong>1.</strong> <em>Excalibur Special Edition: The Sword Is Drawn</em><br>
+            <strong>2.</strong> <em>Excalibur</em> #1–5<br>
+            <strong>3.</strong> <em>Excalibur</em> #6–11<br>
+            <strong>4.</strong> <em>Excalibur</em> #12–24 <span class="uncertain">(Cross-Time Caper)</span><br>
+            <strong>5.</strong> <em>Excalibur</em> #42–50 <span class="uncertain">(Necrom Saga)</span><br>
+            <strong>6.</strong> <em>Excalibur</em> #42–67
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">The team</p>
+      <h2>Five heroes, five different reasons to stay</h2>
+      <div class="grid-2">
+        <div>
+          <div class="theme-card">
+            <h3>Captain Britain & Meggan</h3>
+            <p>
+              Brian Braddock brings the mythology of Merlyn, Otherworld, Saturnyne and the
+              Captain Britain Corps. Meggan brings empathy, transformation and emotional
+              openness — but also questions about identity that become increasingly
+              important as the series develops.
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="theme-card">
+            <h3>Kitty, Kurt & Rachel</h3>
+            <p>
+              Shadowcat and Nightcrawler carry the emotional history of the X-Men into a
+              new family, while Rachel Summers connects the series to a traumatic
+              alternate future. Their presence lets <em>Excalibur</em> remain an X-book
+              while constantly escaping the expected shape of one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Kylun</p>
+      <h2>Among the Best Characters created by Alan Davis</h2>
+      <p>
+        Classic <em>Excalibur</em> proved a training ground for Davis and Kylun is perhaps his best creation period, and
+        certainly his best masculine character creation. There are evident contendents like Meggan or Jasmine Destine,
+        but Meggan debuted as a supporting character and Jasmine moments of shine were shortened by ClanDestine
+        cancellation,
+        she didn't realise all her potential. Kylun is a character is at the same time fierce, as warrior of his
+        planet, and goofy, with no real powers.
+      </p>
+      <div class="image-crop">
+        <img src="img/excalibur-poster1992.jpg" alt="">
+      </div>
+
+      <p>
+        Davis proved capable of gathering those wandering threads left by Claremont into a controlled conclusion. Read
+        together, <em>The Sword Is Drawn</em>, the first Davis period and the #42–67
+        return form a long conversation between two creators about the same characters.
+        The result is one of the most distinctive branches of the classic mutant era —
+        recognisably Marvel, but almost impossible to mistake for any other Marvel series.
+      </p>
+
+      <div class="quote">
+        The essential idea of <em>Excalibur</em>: the stranger the world becomes, the more
+        the series returns to friendship, identity and the accidental family formed at the lighthouse.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-shell">
+    <a class="home-link" href="accueil.htm">← Back to home</a>
+    <div>Excalibur — Chris Claremont & Alan Davis reading guide</div>
+  </footer>
+</body>
+
+</html>

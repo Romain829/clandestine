@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="A character profile and chronology of Jasmine Destine, also known as Cuckoo and Kay Cera, from Alan Davis' ClanDestine.">
+  <title>The ClanDestine</title>
+
+  <style>
+    :root {
+      --ink: #eaf7f4;
+      --muted: #b8d2cc;
+      --teal: #6fd2c5;
+      --teal-dark: #163d3b;
+      --gold: #e4bd78;
+      --rose: #d996b8;
+      --panel: rgba(9, 29, 30, .88);
+      --panel-soft: rgba(17, 48, 48, .78);
+      --line: rgba(139, 211, 199, .22);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .34);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      background:
+        linear-gradient(180deg, rgba(3, 18, 19, .08) 0, rgba(3, 18, 19, .18) 420px, #061516 760px),
+        url("images/clandestine-portraits.png") top center / min(100%, 1180px) auto no-repeat,
+        #061516;
+    }
+
+    .image-fondue {
+      width: 400px;
+      height: auto;
+
+      -webkit-mask-image: radial-gradient(ellipse at center,
+          black 15%,
+          rgba(0, 0, 0, 0.8) 60%,
+          transparent 80%);
+
+      mask-image: radial-gradient(ellipse at center,
+          black 15%,
+          rgba(0, 0, 0, 0.8) 60%,
+          transparent 80%);
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    .site-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 510px;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 0 44px;
+    }
+
+    .hero-card {
+      width: min(760px, 100%);
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(5, 24, 25, .20), rgba(15, 50, 49, .20));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.12;
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .alias-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border: 1px solid rgba(111, 210, 197, .25);
+      border-radius: 999px;
+      color: #dff7f2;
+      background: rgba(111, 210, 197, .08);
+      font-size: .85rem;
+    }
+
+    .tag a {
+      text-decoration: none;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+      padding: 0 0 70px;
+    }
+
+    .panel {
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(9px);
+    }
+
+    .panel h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      font-weight: 500;
+    }
+
+    .lead {
+      color: #d8ece8;
+      font-size: 1.08rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .fact {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 99px;
+      top: 7px;
+      bottom: 7px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 42px;
+      position: relative;
+      padding: 0 0 23px;
+    }
+
+    .event:last-child {
+      padding-bottom: 0;
+    }
+
+    .event::after {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: .58em;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #061516;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(111, 210, 197, .18);
+    }
+
+    .year {
+      color: var(--gold);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .event p {
+      margin: 0;
+    }
+
+    .uncertain {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 20px 22px;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 14px 14px 0;
+      color: #f0e5eb;
+      background: rgba(217, 150, 184, .08);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .theme-card {
+      padding: 20px;
+      border: 1px solid rgba(228, 189, 120, .2);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(228, 189, 120, .08), rgba(255, 255, 255, .025));
+    }
+
+    .theme-card h3 {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .theme-card p {
+      margin: 0;
+    }
+
+    footer {
+      padding: 0 0 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(111, 210, 197, .06);
+    }
+
+    #power-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 35px 0;
+    }
+
+    .power-button {
+      padding: 12px 18px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .power-button:hover {
+      background: #eeeeee;
+    }
+
+    .power-button.active {
+      background: #222;
+      color: white;
+    }
+
+    #result {
+      margin-top: 30px;
+      padding: 25px;
+      border: 1px solid #cccccc;
+      border-radius: 12px;
+      min-height: 100px;
+    }
+
+    #result img {
+      width: 90px;
+      max-width: 100%;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+
+    .xmen-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .xmen-button {
+      padding: 9px 14px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #f4f4f4;
+      cursor: pointer;
+    }
+
+    .xmen-button:hover {
+      background: #dddddd;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        min-height: 430px;
+        padding-top: 52px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 75px;
+      }
+
+      .event {
+        grid-template-columns: 58px 1fr;
+        gap: 36px;
+      }
+
+      .event::after {
+        left: 70px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .site-shell {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero-card,
+      .panel {
+        border-radius: 18px;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .event {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding-left: 22px;
+      }
+
+      .event::after {
+        left: -5px;
+      }
+
+      .year {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="site-shell">
+      <div class="hero-card">
+        <p class="eyebrow">ClanDestine • Character dossier</p>
+        <h1>The ClanDestine</h1>
+        <p class="subtitle">
+          ClanDestine comics : a team book from Alan Davis for Marvel Comics created in 1994. This is the story of a group of superheroes living in Great Britain, of varying ages including children and centenarians, who, at first glance meet the superheros standards. But at first glance only because the group is less 
+          common than first meets the eye.
+
+        </p>
+        <div class="alias-row" aria-label="Aliases">
+          <span class="tag"><a href="jasmine-destine-improved.html">Jasmine</a></span>
+          <span class="tag">Adam</span>
+          <span class="tag">Samantha</span>
+          <span class="tag">Walter</span>
+          <span class="tag">Dominic</span>
+          <span class="tag">Rory</span>
+          <span class="tag">Pandora</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="site-shell">
+    <section class="panel">
+      <p class="eyebrow">Powers</p>
+      <h2>ClanDestine relatively to X-Men</h2>
+<p>The powers displayed by the members of ClanDestine are not very inovants in the first place. Apparently they are generic in most of comics. But apparently only. If you keep reading the series a true originality is dislcosed.</p>
+      <p>Select a power to discover the ClanDestine member and the closest X-Men equivalents.</p>
+
+      <div id="power-buttons"></div>
+
+      <div id="result">
+        <p>Select a power.</p>
+      </div>
+
+
+      <script>
+
+        fetch("http://localhost:3000/powers")
+
+          .then(response => response.json())
+
+          .then(powers => {
+
+            const powerButtons =
+              document.getElementById("power-buttons");
+
+            const result =
+              document.getElementById("result");
+
+
+            powers.forEach(power => {
+
+              const button =
+                document.createElement("button");
+
+              button.textContent = power.power;
+
+              button.classList.add("power-button");
+
+
+              button.addEventListener("click", () => {
+
+                // Remove active state from all power buttons
+                document
+                  .querySelectorAll(".power-button")
+                  .forEach(btn => {
+                    btn.classList.remove("active");
+                  });
+
+
+                // Highlight selected button
+                button.classList.add("active");
+
+
+                // Clear previous result
+                result.innerHTML = "";
+
+
+                // ClanDestine member name
+                const name =
+                  document.createElement("h2");
+
+                name.textContent = power.name;
+
+
+                result.appendChild(name);
+
+
+                // Optional image
+                if (power.image) {
+
+                  const image =
+                    document.createElement("img");
+
+                  image.src = power.image;
+
+                  image.alt = power.name;
+
+                  result.appendChild(image);
+
+                }
+
+
+                // X-Men title
+                const xmenTitle =
+                  document.createElement("h3");
+
+                xmenTitle.textContent =
+                  "X-Men equivalents";
+
+                result.appendChild(xmenTitle);
+
+
+                // X-Men buttons container
+                const xmenButtons =
+                  document.createElement("div");
+
+                xmenButtons.classList.add("xmen-buttons");
+
+
+                power.xmenComparison.forEach(xmen => {
+
+                  const xmenButton =
+                    document.createElement("button");
+
+                  xmenButton.textContent = xmen;
+
+                  xmenButton.classList.add("xmen-button");
+
+
+                  // Transforme par exemple :
+                  // "Jean Grey" -> "jean-grey"
+                  // "Professor X" -> "professor-x"
+                  const pageName = xmen
+                    .toLowerCase()
+                    .replaceAll(" ", "-");
+
+
+                  xmenButton.addEventListener("click", () => {
+
+                    window.location.href =
+                      `xmen-${pageName}.html`;
+
+                  });
+
+
+                  xmenButtons.appendChild(xmenButton);
+
+                });
+
+
+                result.appendChild(xmenButtons);
+
+              });
+
+
+              powerButtons.appendChild(button);
+
+            });
+
+          })
+
+          .catch(error => {
+
+            console.error(
+              "Unable to load powers:",
+              error
+            );
+
+          });
+
+      </script>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Chronology</p>
+      <h2>Historical chronicle</h2>
+      <p class="note">
+        ClanDestine series is similar in some parts to a historical chronicle. Without spoiling the series, the characters often belong to different time aeras. Bracketed or approximate entries remain deliberately cautious.
+      </p>
+
+      <div class="timeline">
+        <div class="event">
+          <div class="year">1191–94</div>
+          <p>Jasmine is born shortly after Adam's return from the Crusades and his encounter with the Djinn.</p>
+        </div>
+        <div class="event">
+          <div class="year">1209</div>
+          <p>She settles in the Saxon village of Ravenscroft.</p>
+        </div>
+        <div class="event">
+          <div class="year">1519</div>
+          <p>She is living in Mexico in the body of a Spanish nobleman.</p>
+        </div>
+        <div class="event">
+          <div class="year">1526</div>
+          <p>She is involved in Synraith's Armageddon alongside Grace and Adam in Peru.</p>
+        </div>
+        <div class="event">
+          <div class="year">1615</div>
+          <p class="uncertain">The original notes place Adam in Russia during this period.</p>
+        </div>
+        <div class="event">
+          <div class="year">1789</div>
+          <p class="uncertain">The French Revolution is noted as part of the family's historical background.</p>
+        </div>
+        <div class="event">
+          <div class="year">1824</div>
+          <p class="uncertain">Greek independence and the death of Byron are noted.</p>
+        </div>
+        <div class="event">
+          <div class="year">1849</div>
+          <p>Jasmine is in colonial India, inhabiting a male Hindu body.</p>
+        </div>
+        <div class="event">
+          <div class="year">1861–65</div>
+          <p class="uncertain">The American Civil War appears in the original chronology.</p>
+        </div>
+        <div class="event">
+          <div class="year">1888</div>
+          <p>She is in Paris in a Japanese body.</p>
+        </div>
+        <div class="event">
+          <div class="year">1940s</div>
+          <p>She transfers into what the notes identify as her 42nd body, an American Indian woman.</p>
+        </div>
+        <div class="event">
+          <div class="year">1964</div>
+          <p class="uncertain">Bangkok is associated with this period in the original notes.</p>
+        </div>
+        <div class="event">
+          <div class="year">Early 1960s</div>
+          <p>She assumes the identity of Kay Cera, described as her 43rd body.</p>
+        </div>
+        <div class="event">
+          <div class="year">1983</div>
+          <p class="uncertain">Placed approximately around the time of Vincent's death.</p>
+        </div>
+        <div class="event">
+          <div class="year">1994</div>
+          <p>After the death of her previous host, she takes the body of Pepa Perez, described as her 44th body.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <p class="eyebrow">Kay Cera</p>
+        <h2>Power, fashion and reinvention</h2>
+        <p>
+          As Kay Cera, Jasmine built a considerable fortune in haute couture and
+          developed an international design business, with the original notes placing
+          her fashion interests in Barcelona and later describing a powerful company
+          based in New York with shops around the world.
+        </p>
+        <p>
+          Her powers make identity itself fluid. When a host becomes badly injured,
+          or simply no longer suits the life she wants to lead, Jasmine can move on.
+          The result is a character for whom wealth, beauty, age and even physical
+          identity can become temporary possessions.
+        </p>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">Pepa Perez</p>
+        <h2>Death and another beginning</h2>
+        <p>
+          Jasmine's Kay Cera body was murdered by mysterious beings. She survived by
+          transferring herself into Pepa Perez, a woman dying in the streets of
+          Barcelona. The notes state that Albert then healed the new host body.
+        </p>
+        <p>
+          To recover Kay Cera's fortune, Jasmine later presented herself as Kay's own
+          daughter. With her powers assisting the deception, she successfully
+          inherited the wealth she had created under her former identity.
+        </p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <p class="eyebrow">Series</p>
+      <h2>Ending</h2>
+      <div class="grid-2">
+        <div>
+          <p>
+            Sales figures but also other reasons explains the series cancellation, and Davis departure after 8 issues.
+          </p>
+        </div>
+
+        <div class="theme-card">
+          <h3>A fractured identity</h3>
+          <p>
+             The series was produced during the Marvel UK implosion and it explains why it was cancelled shortly
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Influence</p>
+      <h2>ClanDestine and Davis have had a lasting mark and imprint on other artists</h2>
+      <p class="lead">
+        Born in UK Davis has had influence from strips like Lance McLane, see his statement at <a
+          href="https://www.alandavis-comicart.com/inspiration.html">Davis official website</a>
+      </p>
+      <p>
+        But the influence comes in various art form, in books, TV shows and obviously comics books like Fantastic Four
+      </p>
+
+      <div class="facts">
+        <div class="fact"><strong>Influence of Davis on other artists</strong>Bryan Hitch, Ivan Reis, Paul Renaud</div>
+        <div class="fact"><strong>Influence of ClanDestine in other series</strong>Sacred Creatures () by Klaus Janson; La Maison-Dieu (01) french comics w Rodolphe; Dark City () movie
+        </div>
+        <div class="fact"><strong>Artists who influenced Davis</strong>Frank Bellamy see Davis article <a href="https://www.frankbellamy.co.uk/2026/07/special-alan-davis-on-50th-anniversary.html">on Bellamy website</a>, Syd Jordan, Frank Hampson, Neal
+          Adams, John Byrne, Paul Neary </div>
+        <div class="fact"><strong>Series who influenced ClanDestine</strong>Lance McLane, Garth by Bellamy</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Astral self</p>
+      <h2>When the mind has not caught up with the body</h2>
+      <p>
+        The source notes explain that, in the first <em>ClanDestine</em> series,
+        Jasmine's astral form was intended to resemble a younger version of her Kay
+        Cera persona even after her consciousness had moved into Pepa Perez. The idea
+        was that her internal self-image had not yet adjusted to the physical change.
+      </p>
+      <p>
+        A later transformation of that astral appearance was planned as a subtle sign
+        that Jasmine was finally “settling in” to her new host. According to the
+        quoted explanation preserved in the original page, the limited space of the
+        later five-issue series prevented that detail from being developed.
+      </p>
+
+      <div class="quote">
+        “Cuckoo’s hedonistic amorality is a philosophical belief which, while
+        questionable, can’t really be dismissed as an illness.”
+      </div>
+      <p class="note">
+        The accompanying explanation links her outlook to the cruelty and suffering
+        she has personally experienced across centuries, in contrast with Adam's more
+        physically detached experience of history.
+      </p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Interpretation</p>
+      <h2>Why ClanDestine matters</h2>
+      <div><img class="image-fondue" src="images/clandestine-dark01.jpg" alt="img"></div>
+      <p>
+        That series is an original creation, a rare feat among Marvel series. The characters are creator owned by Alan Davis.
+      </p>
+      <p>
+        The two times Alan Davis displayed fully his talent and even outshined seasonned writers, was for Excalibur
+        second run and ClanDestine.
+      </p>
+      <p>
+        That series left unresolved mysteries. It's a common thing in this media to left plots unresolved. But it can said that if not for Raven from the Teen Titans, Clandestine 4 main characters (Jasmine, Walter, Dominic and Samantha)  are probably the ones with the most potential in comics.
+      </p>
+      <p>
+        The series hasn't received much support from fans, editors or press alike; but remains a statement of what great
+        can be a comics book and has left a legacy and can even be seen in the MCU.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-shell">
+    <a class="home-link" href="accueil.htm">← Back to home</a>
+    <div>JClanDestine page</div>
+  </footer>
+</body>
+
+</html>

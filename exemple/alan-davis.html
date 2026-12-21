@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A page about comics writer and artist Alan Davis.">
+  <title>Alan Davis</title>
+
+  <style>
+    :root {
+      --ink: #066666;
+      --muted: #b8d2cc;
+      --teal: #6fd2c5;
+      --teal-dark: #163d3b;
+      --gold: #e4bd78;
+      --rose: #d996b8;
+      --panel: #e1eae7;
+      --panel-soft: rgba(17, 48, 48, .78);
+      --line: rgba(139, 211, 199, .22);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .34);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      background:
+        linear-gradient(180deg, rgba(3, 18, 19, .18) 0, rgba(3, 18, 19, .78) 420px, #061516 1060px),
+        url("img/storm-uxm477-smll.gif") top center / min(100%, 100%) auto no-repeat,
+        #061516;
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    .site-shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 510px;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 0 44px;
+    }
+
+    .hero-card {
+      width: min(760px, 100%);
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(5, 24, 25, .24), rgba(15, 50, 49, .76));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.12;
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .alias-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border: 1px solid rgba(111, 210, 197, .25);
+      border-radius: 999px;
+      color: #dff7f2;
+      background: rgba(111, 210, 197, .08);
+      font-size: .85rem;
+    }
+
+    .tag a {
+      text-decoration: none;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+      padding: 0 0 70px;
+    }
+
+    .panel {
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(9px);
+    }
+
+    .panel h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      font-weight: 500;
+    }
+
+    .lead {
+      color: #d8ece8;
+      font-size: 1.08rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .fact {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--gold);
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 99px;
+      top: 7px;
+      bottom: 7px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 42px;
+      position: relative;
+      padding: 0 0 23px;
+    }
+
+    .event:last-child {
+      padding-bottom: 0;
+    }
+
+    .event::after {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: .58em;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #061516;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(111, 210, 197, .18);
+    }
+
+    .year {
+      color: var(--gold);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .event p {
+      margin: 0;
+    }
+
+    .uncertain {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .quote {
+      margin: 22px 0 0;
+      padding: 20px 22px;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 14px 14px 0;
+      color: #f0e5eb;
+      background: rgba(217, 150, 184, .08);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .theme-card {
+      padding: 20px;
+      border: 1px solid rgba(228, 189, 120, .2);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(228, 189, 120, .08), rgba(255, 255, 255, .025));
+    }
+
+    .theme-card h3 {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .theme-card p {
+      margin: 0;
+    }
+
+    footer {
+      padding: 0 0 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      text-decoration: none;
+      background: rgba(111, 210, 197, .06);
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        min-height: 430px;
+        padding-top: 52px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 75px;
+      }
+
+      .event {
+        grid-template-columns: 58px 1fr;
+        gap: 36px;
+      }
+
+      .event::after {
+        left: 70px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .site-shell {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .hero-card,
+      .panel {
+        border-radius: 18px;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .event {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding-left: 22px;
+      }
+
+      .event::after {
+        left: -5px;
+      }
+
+      .year {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="site-shell">
+      <div class="hero-card">
+        <p class="eyebrow">Comics Author • Reading Guide</p>
+        <h1>Alan Davis</h1>
+        <p class="subtitle">
+          English comics artists and writer of such books as Excalibur and ClanDestine.
+        </p>
+        <div class="alias-row" aria-label="Aliases">
+          <span class="tag"><a href="excalibur.html">Excalibur</a></span>
+          <span class="tag">ClanDestine</span>
+          <span class="tag">Captain Britain</span>
+          <span class="tag">Killraven</span>
+          <span class="tag">X-Men</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>la couleur de .lead est a changer</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <p>blabla</p>
+  <main class="site-shell">
+    <section class="panel">
+      <p class="eyebrow">War of the Worlds • Solo Hero</p>
+      <h2>Killraven</h2>
+      <p class="lead">
+        Born not long after Adam Destine returned from the Crusades and met the
+        Djinn who would become the mother of his children, Jasmine has lived for
+        centuries. Like the other Destines, she inherited extraordinary longevity;
+        unlike them, she also developed a far more disturbing means of survival.
+      </p>
+      <img style="width: 300px; height: 172px;" alt="img" src="img/libery-statut-killraven-1.gif" />
+
+      <p>
+
+        Davis a eu un démarrage de carrière fulgurant: CB, MM, BATO, Excalibur (Adding the talent of the writer Chris
+        Claremont to this masterwork, Excalibur is comic book with a team mutants, most of english origin)... en juste 5
+        ans! Comics de grande qualité qui seront sa marque sur la plus grande partie de sa carrière.
+
+        Alan Davis - meilleur artiste complet, writer and art.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><strong>Family</strong>Destine</div>
+        <div class="fact"><strong>Known aliases</strong>Cuckoo, Kay Cera, Pepa Perez</div>
+        <div class="fact"><strong>Abilities</strong>Telepathy and consciousness transfer</div>
+        <div class="fact"><strong>Defining trait</strong>Centuries of life through successive hosts</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Chronology</p>
+      <h2>Highlights of a career spanning more than 45 years</h2>
+      <p class="note">
+        The chronology below doesn't include short-stories or fanzine work . Bracketed number are the total of pages.
+      </p>
+
+      <div class="timeline">
+        <div class="event">
+          <div class="year">1981-85</div>
+          <p>Captain Britain (416p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1982-84</div>
+          <p>Marvelman (90p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1982</div>
+          <p>Harry 20 On The High Rock (106p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1983</div>
+          <p>Dr & Quinch (99p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1985-87</div>
+          <p>Batman & The Outsiders, lately renamed Adventuresd of the Outsiders; Detective Comics (495p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1986-87</div>
+          <p>Uncanny X-Men and New Mutants Annuals (172p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1987-93</div>
+          <p>Excalibur (832p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1990</div>
+          <p>Wolverine: Bloodlust (48p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1991</div>
+          <p>Batman: Full Circle (64p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1994-96</div>
+          <p>ClanDestine (vol.1) (272p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1996</div>
+          <p>Gen 13 Bootleg (44p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1996</div>
+          <p>X-Man Annual (41p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1997</div>
+          <p>Fantastic Four (vol.3) (87p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1998</div>
+          <p>Justice League: The Nail (144p)</p>
+        </div>
+        <div class="event">
+          <div class="year">1999</div>
+          <p>X-Men et Uncanny X-Men (243p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2001</div>
+          <p>Superboy's Legion (96p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2001</div>
+          <p>Avengers (132p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2002</div>
+          <p>Spider-Man: The Movie Adaptation (adapt. of the 1rst Sam Raimi film) (48p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2002</div>
+          <p>Killraven (vol.2) (132p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2003</div>
+          <p>Avengers: Stand Off (65p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2003</div>
+          <p>Justice League: Another Nail (144p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2004</div>
+          <p>Uncanny X-Men (288p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2006</div>
+          <p>Fantastic Four: The End (132p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2008</div>
+          <p>ClanDestine (vol.2) (110p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2008</div>
+          <p>Thor: Truth Of History (34p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2009</div>
+          <p>X-Men: The List (22p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2010</div>
+          <p>Avengers Prime (110p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2011</div>
+          <p>Young Avengers: The Children Crusade (22p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2011</div>
+          <p>X-Men: Schism (22p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2012</div>
+          <p>Captain America: Powerless (110p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2012</div>
+          <p>3 Annual related to ClanDestine: Fantastic Four, Daredevil, Wolverine (114p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2012</div>
+          <p>Thor: Everything Burns (88p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2013</div>
+          <p>Wolverine (vol.5) (220p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2014</div>
+          <p>Savage Hulk (story taking place after X-Men #66) (88p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2015</div>
+          <p>SHIELD (22p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2015</div>
+          <p>Ultron Forever (90p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2015</div>
+          <p>Captain Britain & The Mighty Defenders (part of Secret Wars Event) (44p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2015</div>
+          <p>Infinity Entity (80p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2016</div>
+          <p>The Totally Awesome Hulk (40p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2017</div>
+          <p>Guardians Of The Galaxy (99p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2018-19</div>
+          <p>Thanos: The Infinity Siblings, Conflict, Ending (3 GN 299p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2019</div>
+          <p>Savage Sword Of Conan (44p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2020</div>
+          <p>Nightcrawker (30p)</p>
+        </div>
+        <div class="event">
+          <div class="year">2023</div>
+          <p>Avengers: War Across Time (120p)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <p class="eyebrow">Captain Britain 50th anniversary special</p>
+        <h2>News</h2>
+        <p>
+          One-shot issue to be published oct 14 2026
+        </p>
+        <img style="width: 294px; height: 444px;" alt="img" src="img/CB-50AnniversaryDavis.JPG" /><br />
+
+
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">Penciller • Writer</p>
+        <h2>Legacy</h2>
+        <p>
+          Although mostly known for his pencilling skills, he has the full
+          spectrum of comics skills: creator of series like The ClanDestine, inker and occasionally colorist.
+        </p>
+        <p>
+          He has pencilled more than 6264 pages of comics book.
+        </p>
+        <p>
+          He has worked with Stan Lee, Roy Thomas, Paul Levitz, Kurt Busiek, Brian Michael Bendis, Mark Waid; and
+          extensively with such legends as Chris Claremont and Alan Moore.
+        </p>
+        <p>
+          He is a excellent in creating series (The ClanDestine); but also Alan Davis does great revivals of well-known
+          series.
+        </p>
+        <p>
+          Davis has worked sporadically on the X-Men series for 34 years. It is the largest span of time probably of any
+          creator except Claremont, and definitely the largest of any penciller. He started in New Mutants Annual 2
+          (1986) and ended with Gia,t Size Nightcrawler (2020).
+        </p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <p class="eyebrow">Friends</p>
+      <h2>Collaborators</h2>
+      <div class="grid-2">
+        <div>
+          <p>
+            Mark Farmer was his most proeminent collaborator, inker on most part of his career, and writer (Superboy's
+            Legion, Gen 13: Bootleg) on his own right.
+          </p>
+          <p>
+            Paul Neary, Alan Moore, and mostly Chris Clmremont are the other frequent collaborators.
+          </p>
+        </div>
+
+        <div class="theme-card">
+          <h3>ClanDestine</h3>
+          <p>
+            Series of super heroes quite innovative in its structure, similar to a Historic Chronicle
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Elseworld • A World without Superman</p>
+      <h2>Justice League: The Nail</h2>
+      <img style="width: 294px; height: 190px;" alt="img" src="img/The nail-Rama.jpg" /><br />
+
+      <p>
+        A later transformation of that astral appearance was planned as a subtle sign
+        that Jasmine was finally “settling in” to her new host. According to the
+        quoted explanation preserved in the original page, the limited space of the
+        later five-issue series prevented that detail from being developed.
+      </p>
+
+      <div class="quote">
+        “Cuckoo’s hedonistic amorality is a philosophical belief which, while
+        questionable, can’t really be dismissed as an illness.”
+      </div>
+      <p class="note">
+        The accompanying explanation links her outlook to the cruelty and suffering
+        she has personally experienced across centuries, in contrast with Adam's more
+        physically detached experience of history.
+      </p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">Mutants</p>
+      <h2>X-Men</h2>
+      <p>
+        That tension gives Cuckoo a distinctive place within <em>ClanDestine</em>.
+        She is glamorous and unsettling, fiercely independent and morally
+        unpredictable: a character whose greatest power is also the source of her
+        deepest ambiguity.
+      </p>
+      <p>He is praised foundly especially for themes involving multivers stories, like</p>
+      <div><img src="img/storm-uxm477-smll.gif"></div>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Multiverse and alternate dimensions</p>
+      <p>Alan Davis is praised foundly especially for themes involving multiverse stories.</p>
+      <h3>Earth-616</h3>
+      <p>
+        In Captain Britain stories, at Marvel, was introduced the concept of Earth 616 as one of multiple parallel Earths. It was a ploy used to allow the writer to get rid of a burdensome continuity.
+      </p>
+      <img style="width: 100px; height: 150px;" alt="img" src="img/CB-50AnniversaryDavis.JPG" />
+      <h3>Elsewords</h3>
+      <p>In Justice League The Nail, and its follow-up Justice League Another Nail, at DC Comics, Davis also daggled with concepts of alternate universes. The story is about an Earth where Superman was absent. DUe to a flat tire caused by a nail, which stops John and Marthe Kent from discovering a Kryptonian spaceship outside Smallville. Lately the multiverse designation for JLA: The Nail was even coined Earth-898, according to fan databases. At DC comics, these altyernate universes used to be designed as "Elseworlds".</p>
+      <img style="width: 294px; height: 190px;" alt="img" src="img/The nail-Rama.jpg" />
+      <p>Alan Davis finally used multiverse stories in his famous Excalibur arcs "Cross-time caper" , "Necrom"; in X-Men (photo of Rachel Grey dimensional dobles); and a glimpse of these multiverse story appears in The ClanDestine too.</p>
+     </section>
+  </main>
+
+  <footer class="site-shell">
+
+
+    <a class="home-link" href="accueil.htm">← Back to home</a>
+    <div>Jasmine Destine / Cuckoo — ClanDestine character page</div>
+  </footer>
+
+</body>
+
+</html>

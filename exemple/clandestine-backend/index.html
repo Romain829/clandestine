@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>ClanDestine</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+            color: #006666;
+background-color: #e1eae7;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        #power-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 35px 0;
+        }
+
+        .power-button {
+            padding: 12px 18px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .power-button:hover {
+            background: #eeeeee;
+        }
+
+        .power-button.active {
+            background: #222;
+            color: white;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #cccccc;
+            border-radius: 12px;
+            min-height: 100px;
+        }
+
+      #result img {
+    width: 90px;
+    max-width: 100%;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+        .xmen-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .xmen-button {
+            padding: 9px 14px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #f4f4f4;
+            cursor: pointer;
+        }
+
+        .xmen-button:hover {
+            background: #dddddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The Powers of ClanDestine compared relatively to X-Men</h1>
+
+    <p>Select a power to discover the ClanDestine member and the closest X-Men equivalents.</p>
+
+    <div id="power-buttons"></div>
+
+    <div id="result">
+        <p>Select a power.</p>
+    </div>
+
+
+    <script>
+
+        fetch("http://localhost:3000/powers")
+
+            .then(response => response.json())
+
+            .then(powers => {
+
+                const powerButtons =
+                    document.getElementById("power-buttons");
+
+                const result =
+                    document.getElementById("result");
+
+
+                powers.forEach(power => {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.textContent = power.power;
+
+                    button.classList.add("power-button");
+
+
+                    button.addEventListener("click", () => {
+
+                        // Remove active state from all power buttons
+                        document
+                            .querySelectorAll(".power-button")
+                            .forEach(btn => {
+                                btn.classList.remove("active");
+                            });
+
+
+                        // Highlight selected button
+                        button.classList.add("active");
+
+
+                        // Clear previous result
+                        result.innerHTML = "";
+
+
+                        // ClanDestine member name
+                        const name =
+                            document.createElement("h2");
+
+                        name.textContent = power.name;
+
+
+                        result.appendChild(name);
+
+
+                        // Optional image
+                        if (power.image) {
+
+                            const image =
+                                document.createElement("img");
+
+                            image.src = power.image;
+
+                            image.alt = power.name;
+
+                            result.appendChild(image);
+
+                        }
+
+
+                        // X-Men title
+                        const xmenTitle =
+                            document.createElement("h3");
+
+                        xmenTitle.textContent =
+                            "X-Men equivalents";
+
+                        result.appendChild(xmenTitle);
+
+
+                        // X-Men buttons container
+                        const xmenButtons =
+                            document.createElement("div");
+
+                        xmenButtons.classList.add("xmen-buttons");
+
+
+                        power.xmenComparison.forEach(xmen => {
+
+    const xmenButton =
+        document.createElement("button");
+
+    xmenButton.textContent = xmen;
+
+    xmenButton.classList.add("xmen-button");
+
+
+    // Transforme par exemple :
+    // "Jean Grey" -> "jean-grey"
+    // "Professor X" -> "professor-x"
+    const pageName = xmen
+        .toLowerCase()
+        .replaceAll(" ", "-");
+
+
+    xmenButton.addEventListener("click", () => {
+
+        window.location.href =
+            `xmen-${pageName}.html`;
+
+    });
+
+
+    xmenButtons.appendChild(xmenButton);
+
+});
+
+
+                        result.appendChild(xmenButtons);
+
+                    });
+
+
+                    powerButtons.appendChild(button);
+
+                });
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Unable to load powers:",
+                    error
+                );
+
+            });
+
+    </script>
+
+</body>
+
+</html>
