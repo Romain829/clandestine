@@ -7,89 +7,134 @@
   <title>Reading Guide — ClanDestine</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    body { background: #e8ebdd; }
+    :root {
+      --ink: #181027;
+      --paper: #fff4d8;
+      --pink: #ff5597;
+      --yellow: #ffe15a;
+      --cyan: #62ecd9;
+      --violet: #9c76ff;
+    }
+    body { background: var(--paper); color: var(--ink); }
+    a:focus-visible, button:focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
     .guide-hero {
-      background: radial-gradient(ellipse at 82% 50%, #386454, transparent 62%), #102b25;
-      border-bottom: 4px solid #d5ab64;
-      padding: clamp(2rem, 6vw, 5rem) 0;
+      position: relative;
+      isolation: isolate;
       overflow: hidden;
+      background: repeating-conic-gradient(from 13deg at 78% 58%, #7135c5 0 8deg, #55219f 8deg 16deg);
+      border-bottom: 5px solid var(--ink);
+      padding: clamp(2.5rem, 8vw, 7rem) 0;
+      color: white;
+    }
+    .guide-hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: radial-gradient(circle, #180d2b88 1.4px, transparent 2px) 0 0 / 8px 8px;
+      mask-image: linear-gradient(90deg, black, transparent 85%);
     }
     .guide-hero .wrap {
-      width: min(76rem, 100% - 3rem);
+      width: min(81rem, 100% - 3rem);
       display: grid;
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
       align-items: center;
-      gap: clamp(1.5rem, 5vw, 4rem);
+      gap: clamp(1.6rem, 4vw, 4rem);
     }
     .hero-copy { position: relative; z-index: 1; }
     .guide-hero h1 {
-      font-size: clamp(3rem, 7vw, 6.7rem);
-      font-weight: normal;
-      letter-spacing: -.075em;
-      line-height: .94;
-      margin-top: clamp(1.4rem, 4vw, 3.5rem);
+      font: italic 950 clamp(2.85rem, 7.5vw, 7.7rem)/.87 Impact, Haettenschweiler, "Arial Black", sans-serif;
+      letter-spacing: -.055em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 5px var(--ink);
+      text-shadow: 5px 7px var(--ink), 9px 10px var(--pink);
+      margin-top: clamp(1.6rem, 5vw, 3.2rem);
+      transform: rotate(-4deg);
     }
     .guide-hero h1 span {
       display: block;
-      color: #efcf92;
-      font-size: .73em;
-      font-style: italic;
-      margin-top: .13em;
+      color: white;
+      font-size: .63em;
+      margin-top: .18em;
     }
-    .guide-hero p { color: #ede6cd; font-size: clamp(1rem, 2vw, 1.25rem); }
-    .guide-hero a { color: #fffaf0; text-underline-offset: .26em; }
-    .guide-hero a:focus-visible { outline-color: #efcf92; }
+    .guide-hero p { color: #fff5e3; font-weight: 750; margin-top: 1.6rem; }
+    .hero-home, .guide-nav a, .reader-controls button {
+      display: inline-block;
+      color: var(--ink);
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px var(--ink);
+      padding: .45rem .8rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .hero-home:hover, .guide-nav a:hover, .reader-controls button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px var(--ink); }
     .hero-art {
-      margin: .8rem 0;
-      transform: rotate(2deg);
+      position: relative;
+      margin: .75rem .45rem .9rem 0;
+      transform: rotate(3deg);
+      background: white;
       padding: .45rem;
-      background: #f7e9ca;
-      box-shadow: .65rem .65rem 0 #b7894d, 0 1.5rem 3rem #081c17a8;
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px var(--pink), 18px 18px var(--ink);
+      animation: panel-arrival 480ms cubic-bezier(.16,.8,.24,1) both;
     }
     .hero-art img { display: block; width: 100%; height: auto; }
-    .guide-main { width: min(72rem, 100% - 3rem); }
-    .guide-intro { max-width: 62ch; }
-    .guide-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.5rem 3rem; }
-    .guide-nav a {
-      color: #15362c;
-      background: #fffaf0;
-      border: 1px solid #b6c3a9;
-      padding: .5rem .85rem;
-      text-underline-offset: .2em;
+    @keyframes panel-arrival {
+      from { opacity: 0; transform: translate(1rem, 1rem) rotate(7deg); }
+      to { opacity: 1; transform: rotate(3deg); }
     }
-    .guide-nav a:hover { background: #d7e5cd; }
-    .guide-section { scroll-margin-top: 1rem; }
-    .guide-section + .guide-section { margin-top: clamp(2.5rem, 6vw, 5rem); }
+    .guide-main { width: min(76rem, 100% - 3rem); }
+    .guide-intro {
+      max-width: 62ch;
+      background: white;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px var(--ink);
+      padding: 1rem 1.2rem;
+    }
+    .guide-nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.65rem 3.5rem; }
+    .guide-nav a:nth-child(2) { background: var(--pink); }
+    .guide-nav a:nth-child(3) { background: var(--cyan); }
+    .guide-nav a:nth-child(4) { background: var(--violet); }
+    .guide-section { --accent: var(--yellow); scroll-margin-top: 1rem; }
+    #x-men { --accent: var(--pink); }
+    #second { --accent: var(--cyan); }
+    #annuals { --accent: var(--violet); }
+    .guide-section + .guide-section { margin-top: clamp(3rem, 7vw, 6rem); }
     .guide-section h2 {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: clamp(2rem, 5vw, 3.7rem);
-      font-weight: normal;
-      letter-spacing: -.045em;
-      margin-bottom: 1.35rem;
+      display: inline-block;
+      margin: 0 0 1.4rem;
+      padding: .32em .6em;
+      background: var(--accent);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px var(--ink);
+      transform: rotate(-2deg);
+      font: italic 950 clamp(1.6rem, 4vw, 3.15rem)/1 Impact, Haettenschweiler, "Arial Black", sans-serif;
+      text-transform: uppercase;
     }
-    .guide-section h2::after { content: ""; flex: 1; height: 2px; background: #ba965d; }
     .issue-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
-      gap: clamp(.85rem, 2vw, 1.35rem);
+      gap: clamp(.85rem, 2.5vw, 1.7rem);
       margin: 0;
       padding: 0;
       list-style: none;
     }
     .issue {
       min-width: 0;
-      background: #fff9ec;
-      border: 1px solid #c6c7ad;
-      box-shadow: 0 .45rem 1rem #223d2612;
+      background: #fffdf6;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px var(--ink);
     }
     .cover-link {
       display: grid;
       place-items: center;
       aspect-ratio: 3 / 4;
-      padding: clamp(.45rem, 1.4vw, .95rem);
-      background: radial-gradient(ellipse at top, #426453, #19382e 75%);
+      padding: clamp(.5rem, 1.6vw, 1rem);
+      overflow: hidden;
+      background: radial-gradient(circle, #18102748 1px, transparent 1.7px) 0 0 / 7px 7px, var(--accent);
     }
     .cover-link img {
       display: block;
@@ -97,26 +142,42 @@
       height: 100%;
       min-height: 0;
       object-fit: contain;
-      filter: drop-shadow(.3rem .45rem .25rem #091d18bb);
-      transition: transform 160ms ease;
+      filter: drop-shadow(4px 6px 0 #1810279e);
+      transition: transform 170ms ease;
     }
-    .cover-link:hover img { transform: scale(1.035); }
-    .cover-link:focus-visible { outline: 3px solid #efcf92; outline-offset: -5px; }
-    .issue-content { padding: .9rem 1rem 1.15rem; border-top: 3px solid #ba965d; }
-    .issue h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); }
-    .issue-content a { color: #214f39; text-underline-offset: .18em; }
-    .issue p { font-size: .93rem; line-height: 1.5; }
-    .issue .issue-notes { margin-top: .4rem; color: #684715; font-weight: 650; }
+    .cover-link:hover img, .cover-link:focus-visible img { transform: rotate(-3deg) scale(1.065); }
+    .cover-link:focus-visible { outline-offset: -6px; }
+    .issue-content { padding: .85rem .95rem 1rem; border-top: 3px solid var(--ink); }
+    .issue h3 { font-size: clamp(1.05rem, 2vw, 1.5rem); }
+    .issue-content a { color: #542291; text-underline-offset: .17em; }
+    .issue p { font-size: .93rem; line-height: 1.45; }
+    .issue .issue-notes { margin-top: .4rem; color: #76375f; font-weight: 850; }
+    .cover-reader {
+      width: min(40rem, 100% - 2rem);
+      max-height: calc(100dvh - 2rem);
+      padding: 1rem;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px var(--pink);
+      color: var(--ink);
+    }
+    .cover-reader::backdrop { background: #180e2bea; }
+    .cover-reader img { display: block; width: 100%; height: min(65dvh, 39rem); object-fit: contain; }
+    .reader-controls { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; margin-block: .8rem .35rem; }
+    .reader-controls button { cursor: pointer; font-family: inherit; }
+    .reader-controls [data-close] { background: var(--pink); }
+    .reader-label { text-align: center; margin-top: .5rem; font-weight: 750; }
     @media (max-width: 720px) {
       .guide-hero .wrap { grid-template-columns: minmax(0, 1fr); }
-      .hero-art { width: min(100%, 32rem); }
+      .hero-art { width: min(100% - 1rem, 32rem); }
       .issue-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 360px) {
       .guide-hero .wrap, .guide-main { width: calc(100% - 2rem); }
-      .issue-content { padding-inline: .6rem; }
+      .issue-content { padding-inline: .5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .hero-art { animation: none; }
       .cover-link img { transition: none; }
     }
   </style>
@@ -125,9 +186,9 @@
   <header class="guide-hero">
     <div class="wrap">
       <div>
-        <a href="index.html">← ClanDestine home</a>
+        <a class="hero-home" href="index.html">← ClanDestine home</a>
         <h1>ClanDestine <span>Reading Guide</span></h1>
-        <p>The comics of Alan Davis</p>
+        <p>Alan Davis’s comics, issue by issue.</p>
       </div>
       <figure class="hero-art">
         <img src="images/clandestine-portraits.webp" alt="The Destine family in costume" width="1573" height="1000">
@@ -371,5 +432,48 @@
       </ol>
     </section>
   </main>
+  <dialog class="cover-reader" aria-labelledby="reader-label">
+    <img alt="">
+    <p class="reader-label" id="reader-label" aria-live="polite"></p>
+    <div class="reader-controls">
+      <button type="button" data-previous>← Previous</button>
+      <button type="button" data-close autofocus>Close</button>
+      <button type="button" data-next>Next →</button>
+    </div>
+  </dialog>
+  <script>
+    const reader = document.querySelector(".cover-reader");
+    const readerImage = reader.querySelector("img");
+    const readerLabel = reader.querySelector(".reader-label");
+    const covers = Array.from(document.querySelectorAll(".cover-link"));
+    let activeCover = 0;
+
+    function displayCover(index) {
+      activeCover = (index + covers.length) % covers.length;
+      const cover = covers[activeCover];
+      const description = cover.querySelector("img").alt;
+      readerImage.alt = description;
+      readerImage.src = cover.href;
+      readerLabel.textContent = description + " · " + (activeCover + 1) + " / " + covers.length;
+    }
+
+    covers.forEach((cover, index) => {
+      cover.addEventListener("click", event => {
+        if (typeof reader.showModal !== "function" || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        displayCover(index);
+        reader.showModal();
+      });
+    });
+
+    reader.querySelector("[data-previous]").addEventListener("click", () => displayCover(activeCover - 1));
+    reader.querySelector("[data-next]").addEventListener("click", () => displayCover(activeCover + 1));
+    reader.querySelector("[data-close]").addEventListener("click", () => reader.close());
+    reader.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") displayCover(activeCover - 1);
+      if (event.key === "ArrowRight") displayCover(activeCover + 1);
+    });
+  </script>
 </body>
 </html>
